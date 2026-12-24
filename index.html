@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+
+    <!-- Tailwind (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Reusable button styles -->
+    <style type="text/tailwindcss">
+      @layer components {
+        .btn {
+          @apply h-16 rounded-2xl text-xl font-semibold select-none cursor-pointer
+               transition-all duration-150 active:scale-95
+               focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
+               focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900;
+        }
+        .btn-num {
+          @apply bg-slate-700/60 text-slate-100 hover:bg-slate-700;
+        }
+        .btn-fn {
+          @apply bg-slate-600/40 text-slate-300 hover:bg-slate-600/70 text-lg;
+        }
+        .btn-op {
+          @apply bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 text-2xl;
+        }
+        .btn-eq {
+          @apply bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white
+                        hover:from-indigo-400 hover:to-fuchsia-400 text-2xl shadow-lg shadow-indigo-900/40;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="h-full min-h-screen bg-slate-900 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4 font-sans antialiased"
+  >
+    <!-- Calculator card -->
+    <main
+      class="w-full max-w-sm rounded-3xl bg-slate-800/60 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/50 p-5"
+    >
+      <!-- ===== Display ===== -->
+      <section
+        class="rounded-2xl bg-slate-900/70 border border-white/5 px-5 py-4 mb-5 text-right overflow-hidden"
+      >
+        <!-- Expression / history line -->
+        <div
+          id="expression"
+          class="h-6 text-sm font-medium text-slate-400 truncate tracking-wide"
+        >
+          &nbsp;
+        </div>
+
+        <!-- Current result line -->
+        <div
+          id="display"
+          aria-live="polite"
+          class="mt-1 text-4xl font-semibold text-white truncate leading-tight"
+        >
+          
+        </div>
+      </section>
+
+      <!-- ===== Keypad ===== -->
+      <section class="grid grid-cols-4 gap-3">
+        <!-- Row 1: functions -->
+        <button
+          type="button"
+          class="btn btn-fn"
+          data-action="clear"
+          aria-label="All clear"
+        >
+          AC
+        </button>
+        <button
+          type="button"
+          class="btn btn-fn"
+          data-action="delete"
+          aria-label="Delete last"
+        >
+          DEL
+        </button>
+        <button
+          type="button"
+          class="btn btn-fn"
+          data-action="percent"
+          aria-label="Percent"
+        >
+          %
+        </button>
+        <button
+          type="button"
+          class="btn btn-op"
+          data-operator="/"
+          aria-label="Divide"
+        >
+          &divide;
+        </button>
+
+        <!-- Row 2 -->
+        <button type="button" class="btn btn-num" data-number="7">7</button>
+        <button type="button" class="btn btn-num" data-number="8">8</button>
+        <button type="button" class="btn btn-num" data-number="9">9</button>
+        <button
+          type="button"
+          class="btn btn-op"
+          data-operator="*"
+          aria-label="Multiply"
+        >
+          &times;
+        </button>
+
+        <!-- Row 3 -->
+        <button type="button" class="btn btn-num" data-number="4">4</button>
+        <button type="button" class="btn btn-num" data-number="5">5</button>
+        <button type="button" class="btn btn-num" data-number="6">6</button>
+        <button
+          type="button"
+          class="btn btn-op"
+          data-operator="-"
+          aria-label="Subtract"
+        >
+          &minus;
+        </button>
+
+        <!-- Row 4 -->
+        <button type="button" class="btn btn-num" data-number="1">1</button>
+        <button type="button" class="btn btn-num" data-number="2">2</button>
+        <button type="button" class="btn btn-num" data-number="3">3</button>
+        <button
+          type="button"
+          class="btn btn-op"
+          data-operator="+"
+          aria-label="Add"
+        >
+          +
+        </button>
+
+        <!-- Row 5 -->
+        <button
+          type="button"
+          class="btn btn-num"
+          data-action="sign"
+          aria-label="Toggle sign"
+        >
+          &plusmn;
+        </button>
+        <button type="button" class="btn btn-num" data-number="0">0</button>
+        <button
+          type="button"
+          class="btn btn-num"
+          data-action="decimal"
+          aria-label="Decimal point"
+        >
+          .
+        </button>
+        <button
+          type="button"
+          class="btn btn-eq"
+          data-action="equals"
+          aria-label="Equals"
+        >
+          =
+        </button>
+      </section>
+
+
+    </main>
+
+    <script src="calculator.js"></script>
+  </body>
+</html>
