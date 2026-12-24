@@ -7,6 +7,7 @@ let currentInput = "0";
 let historyTokens = [];
 let justCalculated = false;
 let hasError = false;
+let awaitingOperand = false; // true right after an operator, until the next number is typed
 
 // ─── Helpers
 const formatNumber = value => {
@@ -31,6 +32,7 @@ function handleDigitInput(character) {
         expressionElement.textContent = "\u00A0";
     }
     if (character === "." && currentInput.includes(".")) return;
+    awaitingOperand = false;
 
     if (currentInput === "0" && character !== ".") {
         currentInput = character;
@@ -48,11 +50,12 @@ function handleOperatorInput(operatorCharacter) {
 
     const lastToken = historyTokens[historyTokens.length - 1];
 
-    if (isOperator(lastToken)) {
+    if (isOperator(lastToken) && awaitingOperand) {
         historyTokens[historyTokens.length - 1] = operatorCharacter;
     } else {
         historyTokens.push(currentInput, operatorCharacter);
         currentInput = "0";
+        awaitingOperand = true;
     }
 
     updateDisplay();
@@ -110,6 +113,7 @@ function calculateResult() {
     expressionElement.textContent = fullExpression + " =";
     historyTokens = [];
     justCalculated = true;
+    awaitingOperand = false;
 }
 
 // ─── All clear
@@ -118,6 +122,7 @@ function clearAll() {
     historyTokens = [];
     justCalculated = false;
     hasError = false;
+    awaitingOperand = false;
 
     displayElement.textContent = "0";
     expressionElement.textContent = "\u00A0";
@@ -166,3 +171,6 @@ document.onkeydown = event => {
 
     event.preventDefault();
 };
+
+// ─── Show "0" when the page first loads
+updateDisplay();
