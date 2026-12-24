@@ -1,3 +1,4 @@
+
 # 🧮 Calculator
 
 A clean, modern calculator that runs in your browser. It has a frosted-glass dark design and works with both **mouse/touch** and your **keyboard**. It is built with HTML, Tailwind CSS and vanilla JavaScript, with no frameworks and no build step.
@@ -5,7 +6,7 @@ A clean, modern calculator that runs in your browser. It has a frosted-glass dar
 **[🚀 Live Demo](https://ahmed-elrefaeia.github.io/Calculator/)**
 
 <p align="center">
-  <img src="./screenshot.png" alt="Calculator screenshot" width="380">
+  <img width="420" height="570" alt="screenshot" src="https://github.com/user-attachments/assets/9305f5f8-8810-4422-a90b-c71ddce60405" />
 </p>
 
 ---
